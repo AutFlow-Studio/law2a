@@ -1,0 +1,2 @@
+- [AutFlow Studio import setup](autflow-studio-import.md) — how the zip was imported, port layout, gotchas with artifact re-registration.
+- [AutFlow Studio SaaS architecture](autflow-studio-saas.md) — multi-tenant design, auth flow, workspace isolation, circular FK workaround.
