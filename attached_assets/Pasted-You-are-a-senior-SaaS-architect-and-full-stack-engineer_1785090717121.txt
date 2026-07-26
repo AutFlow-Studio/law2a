@@ -1,0 +1,192 @@
+You are a senior SaaS architect and full-stack engineer.
+
+Your task is to transform the existing AutFlow Studio application from a single-tenant internal application into a secure multi-tenant SaaS MVP foundation.
+
+IMPORTANT:
+Do not rebuild the project.
+Preserve the current architecture, UI, existing features, and code quality.
+Modify the existing codebase carefully.
+
+Current stack:
+Frontend:
+- React
+- Vite
+- Tailwind CSS
+- shadcn/ui
+
+Backend:
+- Express
+- TypeScript
+
+Database:
+- PostgreSQL
+- Drizzle ORM
+
+Current problem:
+The application currently works as a single agency workspace.
+We need to support multiple independent companies using the same SaaS platform.
+
+==================================================
+OBJECTIVE
+==================================================
+
+Implement a complete SaaS foundation:
+
+- User accounts
+- Workspaces
+- Data isolation
+- Email verification
+- Secure authentication
+- Production-ready account management
+
+
+==================================================
+1. MULTI-TENANT WORKSPACE SYSTEM
+==================================================
+
+Create a workspace architecture.
+
+Add:
+
+workspaces table:
+
+Fields:
+- id
+- name
+- owner_id
+- plan
+- created_at
+- updated_at
+
+
+Users must belong to a workspace.
+
+Update database relationships.
+
+Add workspace_id to all business entities:
+
+- clients
+- projects
+- tasks
+- payments
+- documents
+- meetings
+- notes
+- notifications
+- activity
+- agency_settings
+
+
+Every query must automatically filter by the authenticated user's workspace.
+
+Security requirement:
+
+A user from Workspace A must never access data from Workspace B.
+
+Implement workspace isolation middleware.
+
+==================================================
+2. AUTHENTICATION SYSTEM
+==================================================
+
+Build complete SaaS authentication.
+
+Required:
+
+Registration:
+- Full name
+- Email
+- Password
+- Company name
+
+Login:
+- Email
+- Password
+
+Features:
+
+- Secure password hashing
+- Sessions
+- Logout
+- Forgot password
+- Password reset
+
+
+==================================================
+3. EMAIL VERIFICATION
+==================================================
+
+Implement email verification.
+
+Flow:
+
+User registers.
+
+System:
+
+1. Creates account
+2. Creates verification token
+3. Sends verification email
+4. User clicks verification link
+5. Account becomes verified
+
+
+Create:
+
+email_verification_tokens table.
+
+Integrate production email provider.
+
+Preferred:
+Resend.
+
+
+==================================================
+4. ONBOARDING FLOW
+==================================================
+
+Create a first-time SaaS onboarding experience.
+
+After signup:
+
+Step 1:
+Company information
+
+Step 2:
+Choose business type:
+
+- Agency
+- Consulting
+- Freelancer
+- Service Business
+- Clinic
+- Other
+
+
+Step 3:
+Create workspace.
+
+
+The user should reach a usable dashboard within minutes.
+
+
+==================================================
+5. PRODUCTION SECURITY
+==================================================
+
+Implement:
+
+- Proper authorization checks
+- Tenant isolation validation
+- Input validation
+- Secure authentication handling
+- Database indexes where required
+
+
+==================================================
+FINAL REQUIREMENT
+==================================================
+
+At the end:
+
+The application should behave like a real SaaS platform where multiple companies can register, verify their emails, login, and securely manage their own isolated workspace.
